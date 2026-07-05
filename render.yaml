@@ -1,0 +1,45 @@
+services:
+  - type: web
+    name: awarex-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: standard
+    healthCheckPath: /
+    envVars:
+      - key: BACKEND_PORT
+        value: 8000
+      - key: DEBUG
+        value: "false"
+      - key: CORS_ORIGINS
+        value: https://awarex-frontend-one.vercel.app
+      - key: DATABASE_URL
+        value: sqlite:////app/data/awarex.db
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: AUTH_ENABLED
+        value: "false"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        value: admin@example.com
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: ALERT_EMAIL_TO
+        sync: false
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_WHATSAPP_TO
+        sync: false
+    disk:
+      name: awarex-data
+      mountPath: /app/data
+      sizeGB: 1
