@@ -1,0 +1,23 @@
+{
+  "weights": {
+    "weapon_detected": 60.0,
+    "fire_detected": 55.0,
+    "smoke_detected": 35.0,
+    "possible_fight": 45.0,
+    "fall_detected": 40.0,
+    "abandoned_object": 35.0,
+    "zone_intrusion": 30.0,
+    "crowd_gathering": 20.0,
+    "running": 15.0,
+    "loitering": 12.0,
+    "object_entered": 0.0,
+    "object_left": 0.0
+  },
+  "decay_half_life_seconds": 90.0,
+  "level_thresholds": {
+    "MEDIUM": 15.0,
+    "HIGH": 40.0,
+    "CRITICAL": 70.0
+  },
+  "max_score": 100.0
+}

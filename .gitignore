@@ -1,0 +1,27 @@
+# Secrets — never commit real credentials
+backend/.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# AwareX runtime data
+backend/data/
+backend/media/
+*.db
+*.pt
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.env*.local
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
