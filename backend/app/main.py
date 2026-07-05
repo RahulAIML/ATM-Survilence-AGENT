@@ -33,7 +33,8 @@ def _register_detectors() -> None:
     from app.cv.pose_detector import PoseDetector
 
     registry.register(YoloTrackDetector())
-    registry.register(PoseDetector())
+    if settings.ENABLE_POSE_DETECTOR:
+        registry.register(PoseDetector())
     registry.register(FireHeuristicDetector())
     if settings.FIRE_WEIGHTS:
         registry.register(CustomYoloDetector("fire_model", settings.FIRE_WEIGHTS))

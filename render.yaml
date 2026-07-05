@@ -1,10 +1,14 @@
 services:
+  # Free-tier configuration: 512MB RAM, no persistent disk, spins down after
+  # 15 min idle (data resets on each sleep/wake cycle). Suitable for a
+  # time-boxed demo (e.g. exam period); switch `plan` to `standard` and
+  # re-add a `disk:` block for production use — see docs/DEPLOYMENT.md.
   - type: web
     name: awarex-backend
     runtime: docker
     dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend
-    plan: standard
+    plan: free
     healthCheckPath: /
     envVars:
       - key: BACKEND_PORT
@@ -27,6 +31,10 @@ services:
         value: admin@example.com
       - key: ADMIN_PASSWORD
         sync: false
+      - key: ENABLE_POSE_DETECTOR
+        value: "false"
+      - key: FRAME_ANALYSIS_INTERVAL
+        value: "10"
       - key: SMTP_USER
         sync: false
       - key: SMTP_PASS
@@ -39,7 +47,3 @@ services:
         sync: false
       - key: TWILIO_WHATSAPP_TO
         sync: false
-    disk:
-      name: awarex-data
-      mountPath: /app/data
-      sizeGB: 1

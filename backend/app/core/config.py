@@ -52,6 +52,7 @@ class Settings(BaseSettings):
     # --- Computer Vision ---
     YOLO_WEIGHTS: str = "yolov8n.pt"
     YOLO_POSE_WEIGHTS: str = "yolov8n-pose.pt"
+    ENABLE_POSE_DETECTOR: bool = True  # disable on low-RAM hosts (e.g. Render free tier)
     FIRE_WEIGHTS: str = ""      # optional custom fire/smoke model path
     WEAPON_WEIGHTS: str = ""    # optional custom weapon model path
     DETECTION_CONFIDENCE: float = 0.35
